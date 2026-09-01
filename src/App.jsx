@@ -13,9 +13,9 @@ const timeline = [
     org: "Wabtec Corporation",
     type: "work",
     bullets: [
-      "Finite State Machine (FSM) design and implementation for embedded control systems",
-      "PCB design and hardware validation",
-      "CAD modeling and mechanical design support",
+      "Designed, tested, and validated an automated harness testing system — transforming a 4-hour manual validation process into a repeatable 6–8 minute workflow",
+      "Designed and released a custom QES PCB: produced and reviewed schematics, component selections, PCB layouts, BOMs, manufacturing documentation, and validation results",
+      "Collaborated with electrical, software, manufacturing, and quality teams to deliver transportation electronics solutions from design through validation",
     ],
   },
   {
@@ -79,91 +79,102 @@ const education = [
 
 const projects = [
   {
-    id: "gainz",
-    title: "SETS+",
-    short: "Workout & progress tracker",
-    year: "2026 – Present",
-    color: "#F97316",
-    tags: ["Python", "In Progress", "Data Viz", "CLI / App"],
+    id: "jarvis",
+    title: "Jarvis Smart Helmet",
+    short: "AI-powered wearable engineering assistant",
+    year: "2026",
+    color: "#FFD700",
+    tags: ["STM32", "Python", "OpenCV", "Altium", "Embedded Systems"],
     detail:
-      "A personal workout and progress tracking app — built for lifters, by a lifter. Log sets, reps, and weight; track PRs over time; visualize strength curves. Currently in development. More details coming soon.",
+      "Developed a smart helmet combining computer vision, embedded electronics, and voice interaction for hands-free access to technical information. Implemented real-time object recognition to identify tools and equipment while delivering contextual engineering guidance.",
   },
+
   {
-    id: "reaction",
-    title: "Reaction Time Tester",
-    short: "Human-response measurement system",
+    id: "harness",
+    title: "Automated Harness Tester",
+    short: "Manufacturing test automation system",
     year: "2026",
     color: "#3B82F6",
-    tags: ["Embedded", "C/C++", "Timing", "HMI"],
+    tags: ["C/C++", "Test Automation", "Embedded Systems", "Electrical Validation", "Systems Integration"],
     detail:
-      "Embedded system designed to measure and display human reaction time. Uses precise hardware timers and interrupt-driven I/O to capture response latency with millisecond accuracy. Includes visual/audio stimulus and an LED display for real-time feedback.",
+      "Designed and deployed an automated harness testing system that reduced validation time from four hours to under ten minutes. Developed embedded software and testing workflows to improve accuracy, repeatability, and production efficiency.",
   },
   {
-    id: "simon",
-    title: "Simon Says Mini Game",
-    short: "Embedded memory game",
+    id: "qes",
+    title: "QES III Acquisition Project",
+    short: "Locomotive control electronics redesign",
     year: "2026",
     color: "#A855F7",
-    tags: ["Embedded", "C/C++", "GPIO", "Game Logic"],
+    tags: ["Altium", "KiCAD", "PCB Design", "Schematic Design", "Hardware Validation"],
     detail:
-      "Hardware implementation of the classic Simon Says memory game. Driven by a microcontroller with LED sequences, button inputs, and progressive difficulty. Focused on state machine design, debouncing, and real-time feedback loops.",
+      "Contributed to the redesign and acquisition of the QES III locomotive control system — a multi-PCB electronics platform responsible for critical locomotive functions including digital I/O, processing, power distribution, and system communications. Handled schematic design, PCB layout, component selection, documentation, and validation across electrical, software, manufacturing, and quality teams.",
+  },
+  {
+    id: "luggage",
+    title: "Airport Luggage Handling System",
+    short: "Automated baggage handling prototype",
+    year: "2025",
+    color: "#10B981",
+    tags: ["Raspberry Pi", "Autodesk Inventor", "Python", "PrusaSlicer", "Robotics & Automation"],
+    detail:
+      "Developed an automated airport baggage handling prototype combining mechanical design, robotic manipulation, and data-driven decision-making. Designed and manufactured custom components, integrated a Raspberry Pi-controlled QArm for automated luggage handling, and implemented software to process operational and passenger data for baggage routing and sorting.",
   },
   {
     id: "lock",
-    title: "Lock System",
-    short: "Embedded access control",
+    title: "Lockout",
+    short: "Embedded access control system",
     year: "2025",
-    color: "#FFD700",
-    tags: ["Arduino", "C/C++", "Embedded", "HMI"],
+    color: "#E3000B",
+    tags: ["Arduino", "C/C++", "State Machine Design"],
     detail:
-      "Designed an embedded control system to manage autonomous access to a locking mechanism for robotics and automation use cases. Implemented sequence-based user authentication with real-time input debouncing, time-constrained validation, and lockout handling. Developed audio-visual feedback for human–machine interaction.",
+      "Designed an embedded access control system for robotics and automation applications. Implemented a sequence-based authentication mechanism on an Arduino with real-time user input processing, time-constrained validation, and lockout protection to enhance system security and reliability.",
   },
   {
-    id: "suspension",
-    title: "Suspension CAD",
-    short: "Double wishbone vehicle dynamics",
+    id: "simon",
+    title: "Simon Says",
+    short: "Embedded memory game",
     year: "2025",
-    color: "#10B981",
-    tags: ["SolidWorks", "Kinematic Analysis", "DFM", "Motion Study"],
+    color: "#EC4899",
+    tags: ["Arduino", "Game Logic", "Embedded Programming"],
     detail:
-      "Kinematic simulation and mechanical optimization of a double wishbone suspension system in CAD. Focused on motion studies, tolerance stack-up, and translating design intent into manufacturable geometry.",
+      "Programmed an Arduino-based Simon Says game featuring custom game logic, LED feedback, and user interaction controls. Focused on embedded programming, state management, and hardware integration.",
   },
   {
     id: "nirvana",
     title: "Nirvana — Space Settlement",
     short: "NASA/NSS 1st Place global",
     year: "2024",
-    color: "#E3000B",
-    tags: ["Systems Design", "Space Engineering", "Trade Studies", "Presentation"],
+    color: "#F59E0B",
+    tags: ["Systems Engineering", "Research & Analysis", "Technical Design", "Technical Writing", "Project Leadership"],
     detail:
-      "Led multidisciplinary design of a complete in-space settlement concept for the NASA/NSS Gerard K. O'Neill competition. Covered in-space manufacturing, energy systems, radiation shielding, and artificial gravity design trade-offs. Won First Prize among 29,000+ students from 28+ countries. Presented at ISDC in Los Angeles to astronauts, scientists, and NSS members.",
+      "Led the design of a sustainable space settlement, evaluating energy generation, life support, artificial gravity, transportation, and radiation protection systems. Awarded First Prize in the NASA/NSS Gerard K. O'Neill Space Settlement Contest among 29,000+ students across 28+ countries. Presented at the International Space Development Conference.",
   },
 ];
 
 const skillCategories = [
   {
+    label: "Embedded & Hardware",
+    icon: "🔌",
+    color: "#FFD700",
+    items: ["STM32", "Arduino", "Raspberry Pi", "C/C++", "Python", "OpenCV", "State Machine Design", "Embedded Systems"],
+  },
+  {
+    label: "PCB & Electronics",
+    icon: "🖥",
+    color: "#3B82F6",
+    items: ["Altium Designer", "KiCAD", "PCB Design", "Schematic Design", "Hardware Validation", "Electrical Validation", "BOM Creation"],
+  },
+  {
     label: "Mechanical Design",
     icon: "⚙",
-    color: "#FFD700",
-    items: ["SolidWorks", "Autodesk Inventor", "AutoCAD", "GD&T / ASME Y14.5", "Tolerance Stack-up", "DFM/DFA", "Kinematic Analysis", "Motion Studies"],
+    color: "#10B981",
+    items: ["SolidWorks", "Autodesk Inventor", "AutoCAD", "GD&T / ASME Y14.5", "Tolerance Stack-up", "DFM/DFA", "Kinematic Analysis"],
   },
   {
-    label: "Embedded & Software",
-    icon: "🔌",
-    color: "#3B82F6",
-    items: ["Arduino", "Raspberry Pi", "C/C++", "Python", "JavaScript", "SQL", "Electromechanical Integration"],
-  },
-  {
-    label: "Fabrication",
+    label: "Fabrication & Process",
     icon: "🔩",
     color: "#E3000B",
-    items: ["3D Printing (Prusa)", "Laser Cutting", "CNC Operation", "Rapid Prototyping", "Fit Validation", "BOM Creation"],
-  },
-  {
-    label: "Engineering Process",
-    icon: "📐",
-    color: "#10B981",
-    items: ["Requirements Definition", "Design Reviews", "Controlled Documentation", "Validation & Verification", "Cross-functional Collaboration"],
+    items: ["3D Printing (Prusa)", "CNC Operation", "Rapid Prototyping", "Test Automation", "Systems Integration", "Technical Writing", "Project Leadership"],
   },
 ];
 
@@ -583,10 +594,10 @@ function Garage({ onExit }) {
                 MECHATRONICS<br /><span style={{ color: "#FFD700" }}>ENGINEER</span>
               </h2>
               <p style={{ color: "rgba(255,255,255,0.55)", lineHeight: 1.8, fontSize: "14px", marginBottom: "20px" }}>
-                Mechatronics Engineering student with hands-on experience designing precision assemblies, embedded electromechanical systems, and functional prototypes. Experienced in CAD modeling, tolerancing, DFM/DFA, and iterative validation.
+                Mechatronics Engineering student with hands-on experience in robotics, embedded systems, and hardware design — from PCB layout and firmware development to mechanical prototyping and system integration.
               </p>
               <p style={{ color: "rgba(255,255,255,0.55)", lineHeight: 1.8, fontSize: "14px" }}>
-                Passionate about building refined mechanical solutions that translate from concept to manufacturable hardware. Outside the lab, I'm a professionally trained classical dancer with 10+ years of experience.
+                Passionate about building intelligent, integrated systems that bridge the gap between software and hardware. I thrive at the intersection of electronics, firmware, and mechanical design — turning complex engineering problems into reliable, manufacturable solutions.
               </p>
 
               <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "28px" }}>
