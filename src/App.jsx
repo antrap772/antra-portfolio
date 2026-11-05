@@ -7,41 +7,28 @@ import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion"
 const timeline = [
   {
     id: "wabtec",
-    year: "May 2026 – Present",
+    year: "May 2026 to Present",
     label: "NOW",
     role: "Mechatronics Engineering Intern",
-    org: "Wabtec Corporation",
+    org: "Wabtec Corporation · London, ON",
     type: "work",
     bullets: [
-      "Designed, tested, and validated an automated harness testing system — transforming a 4-hour manual validation process into a repeatable 6–8 minute workflow",
-      "Designed and released a custom QES PCB: produced and reviewed schematics, component selections, PCB layouts, BOMs, manufacturing documentation, and validation results",
-      "Collaborated with electrical, software, manufacturing, and quality teams to deliver transportation electronics solutions from design through validation",
+      "Built and deployed a Python based automated validation platform integrated with custom test hardware, cutting electrical test time from hours to 6 to 8 minutes per unit",
+      "Leading the electrical redesign of 16 production PCB assemblies in Altium Designer: schematic capture, component integration, and layout updates on boards with 50 to 100+ components",
+      "Developed internal engineering tools in C, SQL, ASP, and HTML that give 50+ engineers faster access to engineering data",
+      "Work with electronics, controls, and software teams to carry designs from schematic through hardware validation",
     ],
   },
   {
     id: "gundrilling",
-    year: "May 2025 – Aug 2025",
+    year: "May 2025 to Aug 2025",
     label: "",
     role: "Engineering Intern",
-    org: "Canadian Gundrilling Company Inc.",
+    org: "Canadian Gundrilling Company · Brampton, ON",
     type: "work",
     bullets: [
-      "QA & manufacturing of precision-machined components with tight tolerance requirements",
-      "Programmed and operated CNC equipment from engineering drawings and GD&T specs",
-      "Modified SolidWorks/AutoCAD 3D models to resolve manufacturability and tolerance issues",
-      "Cross-functional collaboration to meet schedule, quality, and compliance targets",
-    ],
-  },
-  {
-    id: "dance",
-    year: "Jul 2021 – Aug 2024",
-    label: "",
-    role: "Dance Instructor",
-    org: "Classical Dance Studio",
-    type: "other",
-    bullets: [
-      "Instructed students across skill levels in classical dance technique and performance",
-      "Developed lesson plans, choreography, and performance programs",
+      "Developed CNC programs and validated precision components on automated manufacturing systems",
+      "Designed mechanical components and production tooling in SolidWorks for precision manufacturing",
     ],
   },
 ];
@@ -51,131 +38,116 @@ const education = [
     id: "mcmaster",
     school: "McMaster University",
     degree: "B.Eng. Mechatronics Engineering",
-    year: "2023 – Present",
+    year: "2023 to Present",
     location: "Hamilton, ON",
     color: "#FFD700",
-    details: [
-      "Embedded Systems Design I",
-      "Programming for Mechatronics",
-      "Data Structures & Algorithms",
-      "Analog & Digital Circuits",
-      "Computational Mechanics",
-      "Probability & Statistics",
-    ],
+    details: ["3.6 GPA", "Embedded Systems", "Microprocessor Systems", "Digital Systems Design", "Control Systems", "Signals and Systems", "Data Structures & Algorithms"],
   },
   {
     id: "centralpeel",
     school: "Central Peel Secondary School",
     degree: "Advanced Placement Program",
-    year: "– 2023",
+    year: "Graduated 2023",
     location: "Brampton, ON",
     color: "#3B82F6",
-    details: [
-      "Gold Standard 4.0 GPA",
-      "AP Scholar Award",
-    ],
+    details: ["Gold Standard 4.0 GPA", "AP Scholar Award"],
   },
+];
+
+const achievements = [
+  { id: "nasa", color: "#F59E0B", tag: "2024", title: "NASA/NSS O'Neill Space Settlement Contest", text: "First Prize among 29,000+ students from 28+ countries. Presented the winning design at the International Space Development Conference." },
+  { id: "dance", color: "#EC4899", tag: "12+ YEARS", title: "Certified Indian Classical Dancer", text: "Formal training and performance experience through Omkara Academy of Dance." },
 ];
 
 const projects = [
   {
-    id: "jarvis",
-    title: "Jarvis Smart Helmet",
-    short: "AI-powered wearable engineering assistant",
-    year: "2026",
+    id: "jasper",
+    title: "Jasper",
+    short: "Wearable engineering assistant",
+    year: "Jun 2026 to Present",
+    status: "IN DEVELOPMENT",
     color: "#FFD700",
-    tags: ["STM32", "Python", "OpenCV", "Altium", "Embedded Systems"],
+    tags: ["STM32", "C/C++", "UART", "Python", "OpenCV", "Altium"],
     detail:
-      "Developed a smart helmet combining computer vision, embedded electronics, and voice interaction for hands-free access to technical information. Implemented real-time object recognition to identify tools and equipment while delivering contextual engineering guidance.",
+      "A wearable perception system that identifies tools and objects in real time and gives the user context aware help. I am writing C/C++ firmware for a custom STM32 sensor node and designed a UART protocol that streams sensor and vision data from the node to a computer. The detection and classification pipeline targets 10+ tool classes.",
   },
-
   {
     id: "harness",
     title: "Automated Harness Tester",
-    short: "Manufacturing test automation system",
+    short: "Manufacturing test automation at Wabtec",
     year: "2026",
     color: "#3B82F6",
-    tags: ["C/C++", "Test Automation", "Embedded Systems", "Electrical Validation", "Systems Integration"],
+    tags: ["Python", "C/C++", "Test Automation", "Embedded Systems", "Electrical Validation"],
     detail:
-      "Designed and deployed an automated harness testing system that reduced validation time from four hours to under ten minutes. Developed embedded software and testing workflows to improve accuracy, repeatability, and production efficiency.",
+      "Designed and deployed an automated validation platform integrated with custom test hardware. A manual process that took about four hours now runs as a repeatable 6 to 8 minute workflow per unit, with the embedded software and test sequencing built for accuracy and repeatability on the production line.",
+  },
+  {
+    id: "baggage",
+    title: "Autonomous Baggage Handling System",
+    short: "Robotic arm, vision, and sorting logic",
+    year: "Oct 2025",
+    color: "#10B981",
+    tags: ["Raspberry Pi", "Python", "Quanser QArm", "Robotics", "Autodesk Inventor"],
+    detail:
+      "Built a robotic baggage handling prototype that combines embedded control, manipulation, and autonomous sorting. Python decision software on a Raspberry Pi drives a Quanser QArm to classify and route objects using operational and passenger data. Designed and manufactured the custom mechanical components in Inventor and PrusaSlicer.",
   },
   {
     id: "qes",
-    title: "QES III Acquisition Project",
-    short: "Locomotive control electronics redesign",
+    title: "QES III Locomotive Control Redesign",
+    short: "Multi PCB electronics platform",
     year: "2026",
     color: "#A855F7",
-    tags: ["Altium", "KiCAD", "PCB Design", "Schematic Design", "Hardware Validation"],
+    tags: ["Altium", "KiCAD", "PCB Design", "Schematic Capture", "Hardware Validation"],
     detail:
-      "Contributed to the redesign and acquisition of the QES III locomotive control system — a multi-PCB electronics platform responsible for critical locomotive functions including digital I/O, processing, power distribution, and system communications. Handled schematic design, PCB layout, component selection, documentation, and validation across electrical, software, manufacturing, and quality teams.",
+      "Contributed to the redesign and acquisition of the QES III locomotive control system, a multi PCB platform handling digital I/O, processing, power distribution, and system communications. Owned schematics, layout, component selection, documentation, and validation while working with electrical, software, manufacturing, and quality teams.",
   },
   {
-    id: "luggage",
-    title: "Airport Luggage Handling System",
-    short: "Automated baggage handling prototype",
-    year: "2025",
-    color: "#10B981",
-    tags: ["Raspberry Pi", "Autodesk Inventor", "Python", "PrusaSlicer", "Robotics & Automation"],
-    detail:
-      "Developed an automated airport baggage handling prototype combining mechanical design, robotic manipulation, and data-driven decision-making. Designed and manufactured custom components, integrated a Raspberry Pi-controlled QArm for automated luggage handling, and implemented software to process operational and passenger data for baggage routing and sorting.",
-  },
-  {
-    id: "lock",
+    id: "lockout",
     title: "Lockout",
-    short: "Embedded access control system",
+    short: "Embedded access control",
     year: "2025",
     color: "#E3000B",
-    tags: ["Arduino", "C/C++", "State Machine Design"],
+    tags: ["Arduino", "C/C++", "State Machines"],
     detail:
-      "Designed an embedded access control system for robotics and automation applications. Implemented a sequence-based authentication mechanism on an Arduino with real-time user input processing, time-constrained validation, and lockout protection to enhance system security and reliability.",
+      "Embedded access control system for robotics and automation. A state machine on an Arduino handles sequence based authentication with debounced real time input, time constrained validation, and lockout protection.",
   },
   {
-    id: "simon",
-    title: "Simon Says",
-    short: "Embedded memory game",
-    year: "2025",
-    color: "#EC4899",
-    tags: ["Arduino", "Game Logic", "Embedded Programming"],
+    id: "bcd",
+    title: "BCD to Seven Segment Decoder",
+    short: "FPGA digital design",
+    year: "Jan 2026 to Mar 2026",
+    color: "#06B6D4",
+    tags: ["Verilog", "Intel MAX 10 FPGA", "Multisim", "Digital Design"],
     detail:
-      "Programmed an Arduino-based Simon Says game featuring custom game logic, LED feedback, and user interaction controls. Focused on embedded programming, state management, and hardware integration.",
+      "Designed a BCD to seven segment decoder in Verilog HDL. Minimized the Boolean expressions with Karnaugh maps, implemented the design on an Intel MAX 10 FPGA, and validated the display on real hardware.",
   },
   {
     id: "nirvana",
-    title: "Nirvana — Space Settlement",
-    short: "NASA/NSS 1st Place global",
+    title: "Nirvana Space Settlement",
+    short: "NASA/NSS First Prize",
     year: "2024",
     color: "#F59E0B",
-    tags: ["Systems Engineering", "Research & Analysis", "Technical Design", "Technical Writing", "Project Leadership"],
+    tags: ["Systems Engineering", "Technical Design", "Research", "Project Leadership"],
     detail:
-      "Led the design of a sustainable space settlement, evaluating energy generation, life support, artificial gravity, transportation, and radiation protection systems. Awarded First Prize in the NASA/NSS Gerard K. O'Neill Space Settlement Contest among 29,000+ students across 28+ countries. Presented at the International Space Development Conference.",
+      "Led the design of a sustainable space settlement, evaluating energy generation, life support, artificial gravity, transportation, and radiation protection. Won First Prize in the NASA/NSS Gerard K. O'Neill Space Settlement Contest among 29,000+ students and presented at the International Space Development Conference.",
+  },
+  {
+    id: "allspark",
+    title: "Allspark Team 4939",
+    short: "Design team member",
+    year: "Team",
+    color: "#EC4899",
+    tags: ["Design Team"],
+    detail: "Design team member on Allspark Team 4939.",
   },
 ];
 
 const skillCategories = [
-  {
-    label: "Embedded & Hardware",
-    icon: "🔌",
-    color: "#FFD700",
-    items: ["STM32", "Arduino", "Raspberry Pi", "C/C++", "Python", "OpenCV", "State Machine Design", "Embedded Systems"],
-  },
-  {
-    label: "PCB & Electronics",
-    icon: "🖥",
-    color: "#3B82F6",
-    items: ["Altium Designer", "KiCAD", "PCB Design", "Schematic Design", "Hardware Validation", "Electrical Validation", "BOM Creation"],
-  },
-  {
-    label: "Mechanical Design",
-    icon: "⚙",
-    color: "#10B981",
-    items: ["SolidWorks", "Autodesk Inventor", "AutoCAD", "GD&T / ASME Y14.5", "Tolerance Stack-up", "DFM/DFA", "Kinematic Analysis"],
-  },
-  {
-    label: "Fabrication & Process",
-    icon: "🔩",
-    color: "#E3000B",
-    items: ["3D Printing (Prusa)", "CNC Operation", "Rapid Prototyping", "Test Automation", "Systems Integration", "Technical Writing", "Project Leadership"],
-  },
+  { label: "Languages", icon: "💻", color: "#FFD700", items: ["C/C++", "Embedded C/C++", "Python", "Rust", "SQL", "HTML", "MATLAB"] },
+  { label: "Embedded", icon: "🔌", color: "#3B82F6", items: ["STM32", "Arduino", "Raspberry Pi", "UART", "I2C/SPI", "RTOS (Foundational)", "x86 Architecture (Foundational)"] },
+  { label: "Robotics & Automation", icon: "🤖", color: "#10B981", items: ["ROS2", "OpenCV", "Sensors & Actuators", "System Integration", "PLC Fundamentals"] },
+  { label: "Debugging Tools", icon: "🔬", color: "#E3000B", items: ["Git", "Linux", "Oscilloscope Waveform Analysis", "FPGA"] },
+  { label: "EDA & CAD", icon: "📐", color: "#A855F7", items: ["Altium", "KiCAD", "Multisim", "SolidWorks", "Autodesk Inventor", "AutoCAD", "OnShape"] },
 ];
 
 
@@ -224,26 +196,37 @@ function BlueprintBg() {
   );
 }
 
-function Gear({ cx, cy, r, teeth, color, opacityMult = 1, animClass }) {
-  const toothAngles = Array.from({ length: teeth }, (_, i) => (i * 360) / teeth);
-  const toothLen = r * 0.22;
-  const toothW = (2 * Math.PI * r) / teeth * 0.28;
+function gearPath(n, ro, rr) {
+  const p = (2 * Math.PI) / n;
+  const pt = (r, a) => `${(r * Math.cos(a)).toFixed(2)} ${(r * Math.sin(a)).toFixed(2)}`;
+  let d = "";
+  for (let i = 0; i < n; i++) {
+    const a = i * p;
+    d += (i === 0 ? "M" : "L") + pt(rr, a - 0.30 * p) + " L" + pt(ro, a - 0.15 * p) + " L" + pt(ro, a + 0.15 * p) + " L" + pt(rr, a + 0.30 * p) + ` A${rr} ${rr} 0 0 1 ` + pt(rr, a + 0.70 * p) + " ";
+  }
+  return d + "Z";
+}
+
+function Gear({ cx, cy, n, m, tone, offset, dur, dir, opacity }) {
+  const rp = (n * m) / 2, ro = rp + 0.8 * m, rr = rp - 1.0 * m, s = rr * 0.05;
+  const edge = tone === "y" ? "#5c4600" : "#0b2a66";
+  const holes = Array.from({ length: 6 }, (_, i) => {
+    const a = (i * Math.PI) / 3 + Math.PI / 6;
+    return [Math.cos(a) * rr * 0.55, Math.sin(a) * rr * 0.55];
+  });
   return (
-    <g transform={`translate(${cx},${cy})`}>
-      <g className={animClass}>
-        <circle cx="0" cy="0" r={r} fill="none" stroke={color} strokeWidth={r * 0.07} opacity={0.13 * opacityMult} />
-        <circle cx="0" cy="0" r={r * 0.65} fill="#04060a" stroke={color} strokeWidth={r * 0.04} opacity={0.35 * opacityMult} />
-        <circle cx="0" cy="0" r={r * 0.18} fill={color} opacity={0.18 * opacityMult} />
-        <g opacity={0.35 * opacityMult} stroke={color} strokeWidth={r * 0.09} strokeLinecap="round">
-          {toothAngles.map(a => {
-            const rad = (Math.PI * a) / 180;
-            return (
-              <line key={a}
-                x1={Math.cos(rad) * r} y1={Math.sin(rad) * r}
-                x2={Math.cos(rad) * (r + toothLen)} y2={Math.sin(rad) * (r + toothLen)}
-              />
-            );
-          })}
+    <g transform={`translate(${cx},${cy})`} opacity={opacity}>
+      <g transform={`rotate(${offset})`}>
+        <g style={{ transformOrigin: "0px 0px", animation: `${dir > 0 ? "spinCW" : "spinCCW"} ${dur}s linear infinite` }}>
+          <path d={gearPath(n, ro, rr)} fill={`url(#g-${tone})`} stroke={edge} strokeWidth="1.5" strokeLinejoin="round" />
+          <circle r={rr * 0.82} fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth="2" />
+          <circle r={rr * 0.30} fill="none" stroke="rgba(0,0,0,0.35)" strokeWidth="3" />
+          {holes.map(([x, y], i) => (
+            <circle key={i} cx={x} cy={y} r={rr * 0.17} fill="#04060a" stroke="rgba(0,0,0,0.6)" strokeWidth="2" />
+          ))}
+          <circle r={rr * 0.24} fill={`url(#g-${tone})`} stroke={edge} strokeWidth="1.5" />
+          <rect x={-3 * s} y={-s} width={6 * s} height={2 * s} fill="#04060a" />
+          <rect x={-s} y={-3 * s} width={2 * s} height={6 * s} fill="#04060a" />
         </g>
       </g>
     </g>
@@ -251,42 +234,34 @@ function Gear({ cx, cy, r, teeth, color, opacityMult = 1, animClass }) {
 }
 
 function GearSVGBg() {
+  /* meshed pairs: tooth of A centred on the line to B, gap of B centred on the line back to A */
+  const pair = (ax, ay, nA, nB, m, theta, tone, dur, op) => {
+    const dist = ((nA + nB) * m) / 2, t = (theta * Math.PI) / 180;
+    return (
+      <>
+        <Gear cx={ax} cy={ay} n={nA} m={m} tone={tone} offset={theta} dur={dur} dir={1} opacity={op} />
+        <Gear cx={ax + dist * Math.cos(t)} cy={ay + dist * Math.sin(t)} n={nB} m={m} tone={tone}
+          offset={theta + 180 - 180 / nB} dur={(dur * nB) / nA} dir={-1} opacity={op} />
+      </>
+    );
+  };
   return (
-    <svg
-      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}
-      viewBox="0 0 1200 700"
-      preserveAspectRatio="xMidYMid slice"
-    >
+    <svg style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}
+      viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="g-y" cx="35%" cy="30%" r="80%">
+          <stop offset="0%" stopColor="#FFE866" /><stop offset="55%" stopColor="#D9A800" /><stop offset="100%" stopColor="#7a5c00" />
+        </radialGradient>
+        <radialGradient id="g-b" cx="35%" cy="30%" r="80%">
+          <stop offset="0%" stopColor="#6aa8ff" /><stop offset="55%" stopColor="#2563c9" /><stop offset="100%" stopColor="#12306b" />
+        </radialGradient>
+      </defs>
       <style>{`
-        @keyframes spinL  { to { transform: rotate(360deg);  } }
-        @keyframes spinR  { to { transform: rotate(-360deg); } }
-        @keyframes spinSm { to { transform: rotate(360deg);  } }
-        .gL  { transform-origin: 0px 0px; animation: spinL  7s linear infinite; }
-        .gR  { transform-origin: 0px 0px; animation: spinR  4.67s linear infinite; }
-        .gB  { transform-origin: 0px 0px; animation: spinL  10s linear infinite; }
-        .gB2 { transform-origin: 0px 0px; animation: spinR  14s linear infinite; }
+        @keyframes spinCW  { to { transform: rotate(360deg); } }
+        @keyframes spinCCW { to { transform: rotate(-360deg); } }
       `}</style>
-
-      {/* ── YELLOW GEAR 1 — large, far left, partially cropped ── */}
-      <Gear cx={-20} cy={320} r={200} teeth={16} color="#FFD700" opacityMult={1} animClass="gL" />
-
-      {/* ── YELLOW GEAR 2 — medium, meshes with gear 1 at its right edge ── */}
-      <Gear cx={295} cy={430} r={115} teeth={10} color="#FFD700" opacityMult={0.85} animClass="gR" />
-
-      {/* axle dot on gear 2 */}
-      <circle cx="295" cy="430" r="5" fill="#FFD700" opacity="0.12" />
-
-      {/* ── BLUE GEAR — right side, large, faded ── */}
-      <Gear cx={1090} cy={300} r={230} teeth={18} color="#3B82F6" opacityMult={0.55} animClass="gB" />
-
-      {/* smaller blue accent gear meshing with big blue */}
-      <Gear cx={870} cy={460} r={90} teeth={8} color="#3B82F6" opacityMult={0.35} animClass="gB2" />
-
-      {/* ── faint axle lines ── */}
-      <line x1="-20" y1="320" x2="295" y2="430" stroke="#FFD700" strokeWidth="1" opacity="0.06" strokeDasharray="4 6" />
-      <line x1="1090" y1="300" x2="870" y2="460" stroke="#3B82F6" strokeWidth="1" opacity="0.05" strokeDasharray="4 6" />
-
-      {/* ── top gold rule ── */}
+      {pair(-10, 300, 24, 12, 16, 25, "y", 48, 0.5)}
+      {pair(1110, 300, 28, 14, 16, 135, "b", 70, 0.36)}
       <line x1="0" y1="2" x2="1200" y2="2" stroke="#FFD700" strokeWidth="1.5" opacity="0.15" />
     </svg>
   );
@@ -369,7 +344,7 @@ function BootScreen() {
           initial={{opacity:0}} animate={{opacity:1}} transition={{duration:0.4}}
           style={{fontFamily:"monospace",fontSize:"10px",letterSpacing:"5px",color:"rgba(255,215,0,0.4)",marginBottom:"32px"}}
         >
-          TECHNIC GARAGE — SYSTEM START
+          TECHNIC GARAGE · SYSTEM START
         </motion.div>
         <div style={{display:"flex",flexDirection:"column",gap:"10px",marginBottom:"32px"}}>
           {lines.map((line,i)=>(
@@ -585,23 +560,21 @@ function Garage({ onExit }) {
           transition={{ duration: 0.7 }}
         >
           <div style={{ fontFamily: "monospace", fontSize: "11px", letterSpacing: "4px", color: "rgba(255,215,0,0.5)", marginBottom: "20px" }}>
-            UNIT OVERVIEW — SECTION 01
+            UNIT OVERVIEW · SECTION 01
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "60px", alignItems: "start" }}>
             <div>
               <h2 style={{ fontSize: "clamp(36px,5vw,60px)", fontWeight: 900, lineHeight: 1, letterSpacing: "-2px", marginBottom: "28px" }}>
-                MECHATRONICS<br /><span style={{ color: "#FFD700" }}>ENGINEER</span>
+                EMBEDDED SYSTEMS<br /><span style={{ color: "#FFD700" }}>& ROBOTICS</span>
               </h2>
               <p style={{ color: "rgba(255,255,255,0.55)", lineHeight: 1.8, fontSize: "14px", marginBottom: "20px" }}>
-                Mechatronics Engineering student with hands-on experience in robotics, embedded systems, and hardware design — from PCB layout and firmware development to mechanical prototyping and system integration.
-              </p>
+                Mechatronics Engineering student at McMaster who writes the firmware, designs the boards it runs on, and tests it on real hardware. I work in C/C++ on STM32, lay out production PCBs in Altium, and integrate the result into robotic and vision systems.</p>
               <p style={{ color: "rgba(255,255,255,0.55)", lineHeight: 1.8, fontSize: "14px" }}>
-                Passionate about building intelligent, integrated systems that bridge the gap between software and hardware. I thrive at the intersection of electronics, firmware, and mechanical design — turning complex engineering problems into reliable, manufacturable solutions.
-              </p>
+                At Wabtec I cut an electrical test from hours to 6 to 8 minutes per unit and I am leading the electrical redesign of 16 production PCB assemblies. On my own time I am building Jasper, a wearable that recognizes tools in real time.</p>
 
               <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "28px" }}>
-                {["McMaster University", "Mechatronics Eng.", "Robotics + Embedded"].map(tag => (
+                {["McMaster University", "Firmware", "Embedded", "Robotics"].map(tag => (
                   <span key={tag} style={{
                     fontFamily: "monospace", fontSize: "10px", fontWeight: 700,
                     padding: "5px 12px", letterSpacing: "1px",
@@ -618,8 +591,8 @@ function Garage({ onExit }) {
               {[
                 ["School", "McMaster University"],
                 ["Program", "Mechatronics Engineering"],
-                ["Focus", "Robotics + Embedded Systems"],
-                ["Fun Fact", "Classical dancer · 10+ years"],
+                ["Focus", "Firmware, Embedded, Robotics"],
+                ["Fun Fact", "Certified classical dancer, 12+ years"],
               ].map(([k, v]) => (
                 <div key={k} style={{
                   display: "flex", gap: "16px",
@@ -633,6 +606,20 @@ function Garage({ onExit }) {
               ))}
             </div>
           </div>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: "12px", marginTop: "48px" }}>
+            {[
+              ["6 to 8 min", "per unit test time, down from hours"],
+              ["16", "production PCB assemblies in redesign"],
+              ["10+", "tool classes in a real time vision pipeline"],
+              ["50+", "engineers using my internal tools"],
+            ].map(([big, small]) => (
+              <div key={big} style={{ padding: "18px 20px", border: "1px solid rgba(255,215,0,0.2)", background: "rgba(255,215,0,0.04)" }}>
+                <div style={{ fontSize: "28px", fontWeight: 900, color: "#FFD700", letterSpacing: "-1px" }}>{big}</div>
+                <div style={{ fontFamily: "monospace", fontSize: "10px", letterSpacing: "1px", color: "rgba(255,255,255,0.45)", marginTop: "4px", lineHeight: 1.5 }}>{small}</div>
+              </div>
+            ))}
+          </div>
         </motion.div>
       </section>
 
@@ -640,7 +627,7 @@ function Garage({ onExit }) {
       <section id="experience" style={{ padding: "80px 40px", maxWidth: "1100px", margin: "0 auto" }}>
         <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>
           <div style={{ fontFamily: "monospace", fontSize: "11px", letterSpacing: "4px", color: "rgba(255,215,0,0.5)", marginBottom: "8px" }}>
-            BUILD SEQUENCE — SECTION 02
+            BUILD SEQUENCE · SECTION 02
           </div>
           <h2 style={{ fontSize: "32px", fontWeight: 900, letterSpacing: "-1px", marginBottom: "48px", color: "#FFD700" }}>
             EXPERIENCE
@@ -721,7 +708,7 @@ function Garage({ onExit }) {
       <section id="education" style={{ padding: "80px 40px", maxWidth: "1100px", margin: "0 auto" }}>
         <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>
           <div style={{ fontFamily: "monospace", fontSize: "11px", letterSpacing: "4px", color: "rgba(255,215,0,0.5)", marginBottom: "8px" }}>
-            TECHNICAL SPECS — SECTION 03
+            TECHNICAL SPECS · SECTION 03
           </div>
           <h2 style={{ fontSize: "32px", fontWeight: 900, letterSpacing: "-1px", marginBottom: "48px", color: "#FFD700" }}>
             EDUCATION
@@ -762,13 +749,23 @@ function Garage({ onExit }) {
             </motion.div>
           ))}
         </div>
+
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "16px", marginTop: "16px" }}>
+          {achievements.map(x => (
+            <div key={x.id} style={{ border: "1px solid rgba(255,255,255,0.08)", borderLeft: `3px solid ${x.color}`, background: "rgba(255,255,255,0.03)", padding: "18px 22px" }}>
+              <div style={{ fontFamily: "monospace", fontSize: "10px", letterSpacing: "2px", color: x.color, marginBottom: "6px" }}>{x.tag}</div>
+              <div style={{ fontSize: "15px", fontWeight: 800, marginBottom: "6px" }}>{x.title}</div>
+              <div style={{ fontSize: "13px", color: "rgba(255,255,255,0.45)", lineHeight: 1.6 }}>{x.text}</div>
+            </div>
+          ))}
+        </div>
       </section>
 
       {/* ===== PROJECTS ===== */}
       <section id="projects" style={{ padding: "80px 40px", maxWidth: "1100px", margin: "0 auto" }}>
         <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>
           <div style={{ fontFamily: "monospace", fontSize: "11px", letterSpacing: "4px", color: "rgba(255,215,0,0.5)", marginBottom: "8px" }}>
-            ACTIVE MODULES — SECTION 04
+            ACTIVE MODULES · SECTION 04
           </div>
           <h2 style={{ fontSize: "32px", fontWeight: 900, letterSpacing: "-1px", marginBottom: "48px", color: "#FFD700" }}>
             PROJECTS
@@ -798,8 +795,9 @@ function Garage({ onExit }) {
               onMouseEnter={e => e.currentTarget.style.background = "rgba(255,255,255,0.055)"}
               onMouseLeave={e => e.currentTarget.style.background = "rgba(255,255,255,0.03)"}
             >
+              {p.image && <img src={p.image} alt={p.title} style={{ display: "block", width: "calc(100% + 48px)", margin: "-24px -24px 16px", height: "160px", objectFit: "cover" }} />}
               <PartNumber n={i + 1} />
-              <div style={{ fontFamily: "monospace", fontSize: "10px", letterSpacing: "2px", color: "rgba(255,255,255,0.3)", marginBottom: "10px" }}>{p.year}</div>
+              <div style={{ fontFamily: "monospace", fontSize: "10px", letterSpacing: "2px", color: "rgba(255,255,255,0.3)", marginBottom: "10px" }}>{p.year}{p.status && <span style={{ marginLeft: "10px", background: p.color, color: "#04060a", fontSize: "9px", fontWeight: 700, padding: "1px 6px", letterSpacing: "1px" }}>{p.status}</span>}</div>
               <div style={{ fontSize: "16px", fontWeight: 800, letterSpacing: "-0.5px", marginBottom: "6px" }}>{p.title}</div>
               <div style={{ fontSize: "13px", color: "rgba(255,255,255,0.4)", marginBottom: "16px" }}>{p.short}</div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
@@ -828,7 +826,7 @@ function Garage({ onExit }) {
       <section id="skills" style={{ padding: "80px 40px 120px", maxWidth: "1100px", margin: "0 auto" }}>
         <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>
           <div style={{ fontFamily: "monospace", fontSize: "11px", letterSpacing: "4px", color: "rgba(255,215,0,0.5)", marginBottom: "8px" }}>
-            PARTS INVENTORY — SECTION 05
+            PARTS INVENTORY · SECTION 05
           </div>
           <h2 style={{ fontSize: "32px", fontWeight: 900, letterSpacing: "-1px", marginBottom: "48px", color: "#FFD700" }}>
             SKILLS
@@ -920,7 +918,7 @@ function Garage({ onExit }) {
           <span style={{ fontFamily: "monospace", fontSize: "10px", letterSpacing: "3px", color: "rgba(255,215,0,0.5)" }}>TECHNIC GARAGE SYSTEM</span>
         </div>
         <span style={{ fontFamily: "monospace", fontSize: "10px", letterSpacing: "2px", color: "rgba(255,255,255,0.2)" }}>
-          BLUEPRINT MODE ACTIVE · ANTRA PATEL © 2025
+          BLUEPRINT MODE ACTIVE · ANTRA PATEL © 2026
         </span>
       </footer>
 
@@ -957,8 +955,9 @@ function Garage({ onExit }) {
               }}
             >
               <ScanLine />
+              {project.image && <img src={project.image} alt={project.title} style={{ display: "block", width: "100%", maxHeight: "240px", objectFit: "cover", marginBottom: "20px" }} />}
               <div style={{ fontFamily: "monospace", fontSize: "10px", letterSpacing: "3px", color: `${project.color}80`, marginBottom: "8px" }}>
-                MODULE DETAIL — {project.year}
+                MODULE DETAIL · {project.year}
               </div>
               <h3 style={{ fontSize: "22px", fontWeight: 900, letterSpacing: "-0.5px", color: project.color, marginBottom: "16px" }}>
                 {project.title}
